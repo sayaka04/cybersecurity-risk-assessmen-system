@@ -30,6 +30,11 @@ class AssessmentSession extends Model
         return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
+    public function assets(): HasMany
+    {
+        return $this->hasMany(Asset::class, 'session_id', 'session_id');
+    }
+
     public function riskAssessments(): HasMany
     {
         return $this->hasMany(RiskAssessment::class, 'session_id', 'session_id');

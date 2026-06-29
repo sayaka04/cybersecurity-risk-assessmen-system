@@ -23,7 +23,7 @@ class RiskAssessmentController extends Controller
             abort(403, 'Unauthorized action. Only IT Security Analysts access this.');
         }
         $sessions = AssessmentSession::where('status', 'Ongoing')->get();
-        $assets = Asset::orderBy('asset_name')->get();
+        $assets = Asset::where('session_id', $request->query('session_id'))->orderBy('asset_name')->get();
 
         // Grab the session_id from the URL if it exists (Procedural Flow)
         $preselectedSession = $request->query('session_id');
@@ -52,6 +52,7 @@ class RiskAssessmentController extends Controller
                 'new_asset_type' => 'required|in:Hardware,Software,Database,Cloud Service',
             ]);
             $newAsset = Asset::create([
+                'session_id' => $validated['session_id'],
                 'asset_name' => $assetData['new_asset_name'],
                 'asset_type' => $assetData['new_asset_type'],
                 'managed_by' => Auth::id() ?? 1
@@ -113,9 +114,12 @@ class RiskAssessmentController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        // Fetch target record with relative asset context
         $riskAssessment = RiskAssessment::with('asset')->findOrFail($id);
-        $assets = Asset::all();
+
+        // Get only assets in the same session
+        $assets = Asset::where('session_id', $riskAssessment->session_id)
+            ->orderBy('asset_name')
+            ->get();
 
         return view('risk_assessments.edit', compact('riskAssessment', 'assets'));
     }

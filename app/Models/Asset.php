@@ -16,12 +16,18 @@ class Asset extends Model
         'asset_type',
         'description',
         'managed_by',
+        'session_id',
     ];
 
     // Relationships
     public function manager(): BelongsTo
     {
         return $this->belongsTo(User::class, 'managed_by', 'id');
+    }
+
+    public function assessmentSession(): BelongsTo
+    {
+        return $this->belongsTo(AssessmentSession::class, 'session_id', 'session_id');
     }
 
     public function riskAssessments(): HasMany

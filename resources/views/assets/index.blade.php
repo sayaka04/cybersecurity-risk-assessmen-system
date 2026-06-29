@@ -36,6 +36,7 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>ID</th>
+                                <th>Assessment Session</th>
                                 <th>Asset Name</th>
                                 <th>Type</th>
                                 <th>Managed By</th>
@@ -46,6 +47,7 @@
                             @forelse($assets as $asset)
                                 <tr>
                                     <td>{{ $asset->asset_id }}</td>
+                                    <td class="fw-bold">{{ $asset->assessmentSession ? $asset->assessmentSession->session_name : 'Unknown' }}</td>
                                     <td class="fw-bold">{{ $asset->asset_name }}</td>
                                     <td><span class="badge bg-secondary">{{ $asset->asset_type }}</span></td>
                                     <td>{{ $asset->manager ? $asset->manager->username : 'Unknown' }}</td>

@@ -11,7 +11,7 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
 
-            @if(Auth::check() && in_array(Auth::user()->role, ['administrator', 'it_security_analyst', 'auditor']))
+            @if(Auth::check() && in_array(Auth::user()->role, ['administrator', 'it_security_analyst', 'organization_manager']))
             <!-- Left Side -->
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">

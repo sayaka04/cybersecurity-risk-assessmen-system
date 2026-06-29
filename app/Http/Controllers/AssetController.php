@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AssessmentSession;
 use App\Models\Asset;
 use App\Models\AuditLog;
 use Illuminate\Http\Request;
@@ -20,10 +21,13 @@ class AssetController extends Controller
 
     public function create()
     {
+
+        $assessmentSessions = AssessmentSession::all();
+
         if (auth()->user()->role !== 'it_security_analyst') {
             abort(403, 'Unauthorized action. You are not authorized to access this.');
         }
-        return view('assets.create');
+        return view('assets.create', compact('assessmentSessions'));
     }
 
     public function store(Request $request)
@@ -34,6 +38,7 @@ class AssetController extends Controller
 
 
         $validated = $request->validate([
+            'session_id' => 'required|integer',
             'asset_name' => 'required|string|max:100',
             'asset_type' => 'required|in:Hardware,Software,Database,Cloud Service',
             'description' => 'nullable|string',

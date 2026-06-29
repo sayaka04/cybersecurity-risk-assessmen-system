@@ -20,6 +20,9 @@ return new class extends Migration
             $table->unsignedBigInteger('managed_by')->nullable();
             $table->foreign('managed_by')->references('id')->on('users')->onDelete('set null');
 
+            $table->unsignedBigInteger('session_id')->nullable();
+            $table->foreign('session_id')->references('session_id')->on('assessment_sessions')->onDelete('cascade');
+
             $table->timestamp('created_at')->useCurrent();
         });
     }

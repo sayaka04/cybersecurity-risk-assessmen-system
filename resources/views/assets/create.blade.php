@@ -22,7 +22,22 @@
                     <div class="card-body">
                         <form action="{{ route('assets.store') }}" method="POST">
                             @csrf
-                            
+
+                            <div class="mb-3">
+                                <label for="session_id" class="form-label fw-bold">Assessment Session</label>
+                                <select name="session_id" id="session_id" class="form-select @error('session_id') is-invalid @enderror" required>
+                                    <option value="" disabled selected>Select a session...</option>
+                                    @foreach($assessmentSessions as $session)
+                                        <option value="{{ $session->session_id }}" {{ old('session_id') == $session->session_id ? 'selected' : '' }}>
+                                            {{ $session->session_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('session_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
                             <div class="mb-3">
                                 <label for="asset_name" class="form-label fw-bold">Asset Name</label>
                                 <input type="text" name="asset_name" id="asset_name" class="form-control @error('asset_name') is-invalid @enderror" value="{{ old('asset_name') }}" placeholder="e.g., Main POS Register 1" required>
